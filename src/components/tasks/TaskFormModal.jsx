@@ -16,7 +16,7 @@ export const TaskFormModal = ({ isOpen, onClose, taskToEdit }) => {
       reset({
         title: taskToEdit?.title || '',
         description: taskToEdit?.description || '',
-        status: taskToEdit?.status || 'To Do'
+        status: taskToEdit?.status || 'todo'
       });
       setServerError(null);
     }
@@ -60,7 +60,7 @@ export const TaskFormModal = ({ isOpen, onClose, taskToEdit }) => {
 
           <Input
             label="Project Title"
-            placeholder="e.g. Infrastructure Connectivity Audit"
+            placeholder="e.g. Website Redesign Phase"
             error={errors.title?.message}
             {...register('title', { required: 'Title is required' })}
           />
@@ -68,11 +68,10 @@ export const TaskFormModal = ({ isOpen, onClose, taskToEdit }) => {
           <div className="flex flex-col gap-1.5 w-full">
             <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</label>
             <div className="relative">
-
               <select
                 className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white appearance-none text-sm text-gray-800"
-                {...register('status')}
-                >
+                {...register('status', { required: true })}
+              >
                 <option value="todo">To Do</option>
                 <option value="in progress">In Progress</option>
                 <option value="done">Done</option>

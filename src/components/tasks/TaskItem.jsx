@@ -15,20 +15,20 @@ export const TaskItem = ({ task, onEdit, onDelete }) => {
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md transition-all relative">
       <div className="flex justify-between items-start mb-3">
-        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${getStatusStyle(task.status)}`}>
-          {task.status || 'Pending'}
+        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full uppercase ${getStatusStyle(task.status)}`}>
+          {task.status || 'todo'}
         </span>
         <div className="relative">
-          <button onClick={() => setShowMenu(!showMenu)} className="p-1 text-gray-400 hover:text-gray-600 rounded-md hover:bg-gray-50">
+          <button onClick={() => setShowMenu(!showMenu)} className="p-1 text-gray-400 hover:text-gray-600 rounded-md hover:bg-gray-50 cursor-pointer">
             <MoreVertical size={16} />
           </button>
           
           {showMenu && (
             <div className="absolute right-0 mt-1 w-32 bg-white border border-gray-200 shadow-lg rounded-lg py-1 z-10">
-              <button onClick={() => { setShowMenu(false); onEdit(task); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+              <button onClick={() => { setShowMenu(false); onEdit(task); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer">
                 <Pencil size={14} /> Edit
               </button>
-              <button onClick={() => { setShowMenu(false); onDelete(task); }} className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
+              <button onClick={() => { setShowMenu(false); onDelete(task); }} className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer">
                 <Trash2 size={14} /> Delete
               </button>
             </div>
